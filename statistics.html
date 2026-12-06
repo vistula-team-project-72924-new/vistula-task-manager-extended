@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Statistics</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="statistics.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Task Statistics</h1>
+        <p>Contributor Student ID: 73597</p>
+        <p><a href="index.html">Back to Task Manager</a></p>
+    </header>
+    <main>
+        <button id="refresh-statistics" type="button">Refresh Statistics</button>
+        <p id="status-message" role="status"></p>
+        <section id="statistics" hidden aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Task totals</h2>
+            <dl>
+                <dt>Total tasks</dt><dd id="total-tasks"></dd>
+                <dt>Completed tasks</dt><dd id="completed-tasks"></dd>
+                <dt>Incomplete tasks</dt><dd id="incomplete-tasks"></dd>
+                <dt>Completion percentage</dt><dd id="completion-percentage"></dd>
+            </dl>
+            <h2>Tasks by category</h2>
+            <ul id="tasks-by-category"></ul>
+        </section>
+    </main>
+</body>
+</html>
