@@ -13,21 +13,44 @@
     </header>
 
     <main>
+        <section id="categories-section">
+            <h2>Categories</h2>
+            <form id="category-form">
+                <input type="text" id="category-name" placeholder="New Category Name (e.g., University)" required>
+                <button type="submit" id="category-submit">Add Category</button>
+            </form>
+            <ul id="category-list"></ul>
+        </section>
+
         <form id="task-form">
             <input type="hidden" id="task-id">
             <input type="text" id="task-title" placeholder="Task Title" required>
             <textarea id="task-description" placeholder="Task Description (optional)"></textarea>
+            <select id="task-category">
+                <option value="">No Category</option>
+            </select>
             <button type="submit" id="task-submit">Add Task</button>
         </form>
+
+        <section id="task-filters">
+            <label for="filter-category">Category:</label>
+            <select id="filter-category">
+                <option value="all">All Categories</option>
+                <option value="none">Uncategorized</option>
+            </select>
+
+            <label for="filter-status">Status:</label>
+            <select id="filter-status">
+                <option value="all">All Tasks</option>
+                <option value="incomplete">Incomplete Only</option>
+                <option value="completed">Completed Only</option>
+            </select>
+        </section>
 
         <div id="status-message"></div>
 
         <div id="task-list"></div>
     </main>
-
-    <footer>
-        <a href="contribution.html" id="contribution-link">Contribution Page</a>
-    </footer>
 
     <script src="app.js"></script>
 </body>
