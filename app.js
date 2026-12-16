@@ -224,10 +224,12 @@ function showTasks(tasks) {
 
     for (let i = 0; i < tasks.length; i++) {
         const task = tasks[i];
+        const taskColor = task.color || "#ffffff";
 
         const item = document.createElement("div");
         item.className = "task-item";
         item.setAttribute("data-id", task.id);
+        item.style.backgroundColor = taskColor;
 
         const titleEl = document.createElement("h3");
         titleEl.className = "task-title";
@@ -244,6 +246,15 @@ function showTasks(tasks) {
         const statusEl = document.createElement("span");
         statusEl.className = "task-status";
         statusEl.textContent = task.completed ? "Completed" : "Incomplete";
+
+        const colorEl = document.createElement("input");
+        colorEl.className = "task-color";
+        colorEl.type = "color";
+        colorEl.value = taskColor;
+        colorEl.addEventListener("change", function () {
+            item.style.backgroundColor = colorEl.value;
+            updateTaskColor(task.id, colorEl.value);
+        });
 
         const toggleBtn = document.createElement("button");
         toggleBtn.className = "toggle-task";
@@ -270,6 +281,7 @@ function showTasks(tasks) {
         item.appendChild(descEl);
         item.appendChild(catEl);
         item.appendChild(statusEl);
+        item.appendChild(colorEl);
         item.appendChild(toggleBtn);
         item.appendChild(editBtn);
         item.appendChild(deleteBtn);
@@ -283,6 +295,10 @@ function startEditingTask(task) {
     document.getElementById("task-title").value = task.title;
     document.getElementById("task-description").value = task.description || "";
     document.getElementById("task-category").value = task.category_id ? String(task.category_id) : "";
+    const colorInput = document.getElementById("task-color");
+    if (colorInput) {
+        colorInput.value = task.color || "#ffffff";
+    }
     document.getElementById("task-submit").textContent = "Update Task";
 }
 
@@ -292,6 +308,8 @@ async function handleTaskSubmit(event) {
     const title = document.getElementById("task-title").value.trim();
     const description = document.getElementById("task-description").value.trim();
     const rawCategory = document.getElementById("task-category").value;
+    const colorInput = document.getElementById("task-color");
+    const color = colorInput ? colorInput.value : "#ffffff";
 
     if (title === "") {
         showMessage("Please enter a task title", true);
@@ -315,7 +333,8 @@ async function handleTaskSubmit(event) {
                     title: title,
                     description: description,
                     completed: false,
-                    category_id: categoryId
+                    category_id: categoryId,
+                    color: color
                 })
             });
 
@@ -333,7 +352,8 @@ async function handleTaskSubmit(event) {
                 body: JSON.stringify({
                     title: title,
                     description: description,
-                    category_id: categoryId
+                    category_id: categoryId,
+                    color: color
                 })
             });
 
@@ -345,12 +365,31 @@ async function handleTaskSubmit(event) {
             editingTaskId = null;
             document.getElementById("task-submit").textContent = "Add Task";
             showMessage("Task updated", false);
+            event.target.reset();
+            await loadTasks();
         }
-
-        event.target.reset();
-        await loadTasks();
     } catch (error) {
         showMessage("Error saving task: " + error.message, true);
+    }
+}
+
+async function updateTaskColor(taskId, newColor) {
+    try {
+        const table = config.tableName || "tasks";
+        const url = config.supabaseUrl + "/rest/v1/" + table + "?id=eq." + taskId;
+        const response = await fetch(url, {
+            method: "PATCH",
+            headers: getHeaders(true),
+            body: JSON.stringify({ color: newColor })
+        });
+
+        if (!response.ok) {
+            showMessage("Failed to update task color", true);
+            return;
+        }
+
+    } catch (error) {
+        showMessage("Error updating color: " + error.message, true);
     }
 }
 

@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS public.tasks (
     title TEXT NOT NULL,
     description TEXT,
     completed BOOLEAN DEFAULT false,
+    color TEXT,
     category_id BIGINT REFERENCES public.categories(id) ON DELETE SET NULL
 );
 
